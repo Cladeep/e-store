@@ -22,15 +22,33 @@ public class Inventory {
      */
     public void removeProduct(int productId) throws ProductNotFoundException {
         // TODO: Implement this method
+        Product product = findInternalProductById(productId);
+        if (product == null) {
+            throw new ProductNotFoundException();
+        }
+        products.remove(product);
     }
-
-    public Product findProductById(int productId) {
+    
+    private Product findInternalProductById(int productId) {
         for (Product product : products) {
-            if (product.getId() == productId) {
+           if (product.getId() == productId) {
                 return product;
             }
         }
         return null;
+    }
+
+    public Product findProductById(int productId) {
+        Product product = findInternalProductById(productId);
+
+        if (product == null) {
+            return null;
+        }
+        return new Product(
+            product.getId(),
+            product.getName(),
+            product.getPrice(),
+            product.getStockQuantity());
     }
 
     /**
@@ -41,6 +59,11 @@ public class Inventory {
      */
     public void reduceStock(int productId, int quantity) {
         // TODO: Implement this method
+        Product product = findInternalProductById(productId);
+        
+        if (product != null) {
+            product.setStockQuantity(product.getStockQuantity() - quantity);
+       }
     }
 
     /**
@@ -51,6 +74,11 @@ public class Inventory {
      */
     public int getStock(int productId) {
         // FIXME: This method should return the correct quantity
-        return -1;
+        Product product = findInternalProductById(productId);
+        if (product != null) {
+            return product.getStockQuantity();
+        }
+
+        return 0;
     }
 }

@@ -12,6 +12,7 @@ public class Order {
         this.orderId = orderId;
         this.products = products;
         this.totalPrice = calculateTotalPrice();
+        this.status = OrderStatus.PENDING;
         // FIXME: The constructor should set the initial status to PENDING
     }
 
@@ -22,7 +23,11 @@ public class Order {
      */
     private double calculateTotalPrice() {
         // FIXME: This method should return the total price, instead of returning zero
-        return 0;
+        double total = 0.0;
+        for (Product product : products) {
+            total += product.getPrice();
+        }
+        return total;
     }
 
     public int getOrderId() {
@@ -48,5 +53,6 @@ public class Order {
      */
     public void setStatus(OrderStatus status) {
         // TODO: implement this method
+        this.status = status;
     }
 }

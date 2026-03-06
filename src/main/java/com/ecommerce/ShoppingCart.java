@@ -26,6 +26,7 @@ public class ShoppingCart {
      */
     public void removeProduct(Product product) {
         // TODO: Implement this method
+        items.remove(product);
     }
 
     public List<Product> getItems() {
@@ -40,7 +41,11 @@ public class ShoppingCart {
     public double calculateTotal() {
         // FIXME: This method should calculate the total price of the items in the cart
         // There is a bug here, the total is always 0
-        return 0.0;
+        double totalPrice = 0;
+        for (Product product : items) {
+            totalPrice += product.getPrice();            
+        }
+        return totalPrice;
     }
 
     /**
@@ -48,5 +53,7 @@ public class ShoppingCart {
      */
     public void clearCart() {
         // TODO: Implement this method
+        items.clear();
     }
+    
 }
